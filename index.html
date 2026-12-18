@@ -260,7 +260,7 @@ const sol=[1,3,5,0,2,4];$('#board').innerHTML=Array.from({length:36},(_,i)=>{con
 $('#certCount').textContent=DATA.certs.length;
 $('#certGrid').innerHTML=DATA.certs.map((c,i)=>`<button class="card cert" data-i="${i}" aria-label="Preview ${esc(c.title)} certificate"><span class="mute">${esc(c.issuer)}${c.date?' · '+esc(c.date):''}</span><h3>${esc(c.title)}</h3>${c.showScore?`<span class="score">${esc(c.score)}</span>`:''}<span class="mute">Preview PDF</span></button>`).join('');
 const dlg=$('#pdf');
-$('#certGrid').onclick=e=>{const b=e.target.closest('.cert');if(!b)return;const c=DATA.certs[b.dataset.i],u='certificates/'+c.file;$('#pdfTitle').textContent=c.title;$('#pdfOpen').href=u;$('#pdfFrame').src=u;dlg.showModal()};
+$('#certGrid').onclick=e=>{const b=e.target.closest('.cert');if(!b)return;const c=DATA.certs[b.dataset.i],u=c.file;$('#pdfTitle').textContent=c.title;$('#pdfOpen').href=u;$('#pdfFrame').src=u;dlg.showModal()};
 const closeDlg=()=>dlg.close();$('#pdfClose').onclick=closeDlg;dlg.addEventListener('close',()=>{$('#pdfFrame').src='about:blank'});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
 /* github */
